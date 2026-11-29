@@ -9464,8 +9464,13 @@ static void DoRippleFieldEffect(struct ObjectEvent *objectEvent, struct Sprite *
 
 void SetObjectMovementType(u16 localId, u8 movementType)
 {
-    struct ObjectEvent *objectEvent = &gObjectEvents[GetObjectEventIdByLocalId(localId)];
-    
+    struct ObjectEvent *objectEvent;
+    u8 objectEventId = GetObjectEventIdByLocalId(localId);
+
+    if (objectEventId == OBJECT_EVENTS_COUNT)
+        return;
+
+    objectEvent = &gObjectEvents[objectEventId];
     objectEvent->movementType = movementType;
     objectEvent->directionSequenceIndex = 0;
     objectEvent->playerCopyableMovement = 0;
